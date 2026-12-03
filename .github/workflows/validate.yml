@@ -1,0 +1,45 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    name: Hassfest (Home Assistant manifest/strings validation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS validation
+    # The HACS action can only validate public repositories (and HACS can only install from them).
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # brands: the integration is not in home-assistant/brands (yet).
+          # description/topics: GitHub repository settings, set by the owner.
+          ignore: brands description topics
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Integration tests (HA test harness)
+        run: |
+          python -m venv .venv-ha
+          .venv-ha/bin/pip install -r requirements-ha-dev.txt
+          .venv-ha/bin/python -m pytest tests_ha -q

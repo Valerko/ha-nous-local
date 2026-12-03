@@ -1,0 +1,16 @@
+{
+  "domain": "nous",
+  "name": "NOUS (local)",
+  "codeowners": [
+    "@Valerko"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Valerko/ha-nous-local",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Valerko/ha-nous-local/issues",
+  "requirements": [
+    "tinytuya==1.21.2"
+  ],
+  "version": "0.3.0"
+}

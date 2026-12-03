@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a NOUS device",
+        "description": "Supported: the **NOUS A1** smart socket and the **NOUS P4** smart bulb. They are controlled locally, but each needs its **Local Key** (a per-device secret from Tuya). How do you want to provide it?",
+        "menu_options": {
+          "cloud": "Get the Local Key from the Tuya cloud (recommended)",
+          "manual": "I have the Device ID and Local Key"
+        }
+      },
+      "manual": {
+        "title": "Enter the Local Key",
+        "description": "Connects directly to the device on your local network; the Tuya cloud is not used. Reserve the device's IP address in your router. If you don't have the Device ID and Local Key, go back and choose **Get the Local Key from the Tuya cloud**, or get them with `python -m tinytuya wizard`.",
+        "data": {
+          "device_type": "Device",
+          "host": "IP address",
+          "device_id": "Device ID",
+          "local_key": "Local Key",
+          "protocol_version": "Protocol version"
+        },
+        "data_description": {
+          "device_type": "Which NOUS device this is. The check after submitting confirms it.",
+          "host": "The device's IP address on the same network as Home Assistant (not a guest or isolated network).",
+          "local_key": "16 characters. It changes whenever the device is re-paired in the Tuya app.",
+          "protocol_version": "3.3 for the NOUS A1 and P4."
+        }
+      },
+      "cloud": {
+        "title": "Tuya cloud credentials",
+        "description": "1. Sign in at [iot.tuya.com]({tuya_iot_url}) and create a **Cloud project** (Smart Home). Its data center must be the one of your Tuya Smart / Smart Life account.\n2. In the project: **Devices → Link App Account**, and scan the QR code with the Tuya Smart / Smart Life app.\n3. Copy the **Access ID** and **Access Secret** from the project's **Overview**.\n\nThey are used once to read the device's ID and Local Key and are **not stored**. After setup, Home Assistant talks to the device only on your local network.",
+        "data": {
+          "cloud_region": "Data center",
+          "access_id": "Access ID",
+          "access_secret": "Access Secret"
+        },
+        "data_description": {
+          "cloud_region": "The data center of your Tuya cloud project (for Europe usually Central Europe)."
+        }
+      },
+      "cloud_device": {
+        "title": "Choose the device",
+        "description": "Found {count} supported device(s) in your Tuya account (sockets and lights; \"untested\" means a model this integration was not verified with). The Tuya cloud doesn't know the device's address on your network: enter its local IP address (see your router's client list, and reserve it there).",
+        "data": {
+          "cloud_device": "Device",
+          "host": "IP address",
+          "protocol_version": "Protocol version"
+        },
+        "data_description": {
+          "host": "The device's IP address on the same network as Home Assistant (not a guest or isolated network).",
+          "protocol_version": "3.3 for the NOUS A1 and P4."
+        }
+      },
+      "reauth": {
+        "title": "New Local Key needed",
+        "description": "The device at {host} rejected the Local Key. This happens after it is re-paired in the Tuya app (for example to change Wi-Fi), which gives it a new key.",
+        "menu_options": {
+          "reauth_cloud": "Get the new key from the Tuya cloud (recommended)",
+          "reauth_confirm": "Enter the new key myself"
+        }
+      },
+      "reauth_cloud": {
+        "title": "Tuya cloud credentials",
+        "description": "1. Sign in at [iot.tuya.com]({tuya_iot_url}) and open your **Cloud project** (Smart Home; create one if needed). Its data center must be the one of your Tuya Smart / Smart Life account.\n2. In the project: **Devices → Link App Account**, and scan the QR code with the Tuya Smart / Smart Life app.\n3. Copy the **Access ID** and **Access Secret** from the project's **Overview**.\n\nThey are used once to read the device's ID and Local Key and are **not stored**. After setup, Home Assistant talks to the device only on your local network.",
+        "data": {
+          "cloud_region": "Data center",
+          "access_id": "Access ID",
+          "access_secret": "Access Secret"
+        },
+        "data_description": {
+          "cloud_region": "The data center of your Tuya cloud project (for Europe usually Central Europe)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter the new Local Key",
+        "description": "Enter the device's new Local Key.",
+        "data": {
+          "local_key": "Local Key",
+          "protocol_version": "Protocol version"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection settings",
+        "description": "Use this if the device's IP address changed. The integration disconnects while the new settings are checked.",
+        "data": {
+          "host": "IP address",
+          "protocol_version": "Protocol version"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the device. Check the IP address, that it is powered and on Wi-Fi, and that Home Assistant and the device are on the same network (guest networks are usually isolated).",
+      "device_busy": "The device is reachable but other local clients hold all of its connections (the A1 socket allows one, the P4 bulb three). Close the Tuya Smart / Smart Life app (or any other local tool or Home Assistant instance using it) and try again.",
+      "invalid_auth": "The device rejected the Local Key or the protocol version. If it was re-paired, the Local Key has changed.",
+      "invalid_key_format": "The Local Key must be exactly 16 characters.",
+      "unknown": "Unexpected error. Check the logs.",
+      "cloud_auth": "The Tuya cloud rejected the Access ID or Access Secret. Copy them again from the cloud project's Overview page.",
+      "cloud_connect": "Could not reach the Tuya cloud. Check Home Assistant's internet connection and try again.",
+      "cloud_no_devices": "No supported devices (sockets or lights) were found. Check that the data center matches your Tuya account's region and that your Tuya Smart / Smart Life account is linked to the cloud project (Devices → Link App Account).",
+      "cloud_device_not_found": "This device was not found in the linked Tuya account. Check the data center and the linked app account.",
+      "unsupported_device": "The device answered, but not with the data points of the chosen type. Check the device type (socket or bulb). Other Tuya models may use a different layout and are not supported."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "reauth_successful": "The new Local Key works.",
+      "reconfigure_successful": "The connection settings were updated."
+    }
+  },
+  "issues": {
+    "device_busy": {
+      "title": "NOUS device at {host} is held by other clients",
+      "description": "Home Assistant has not been able to connect to the device at {host} for more than 10 minutes because other local clients hold all of its connections (the A1 socket allows one, the P4 bulb three). Close the Tuya Smart / Smart Life app on phones on this network, stop other local tools, and make sure only one Home Assistant instance uses this device. The integration keeps retrying and this message disappears once it connects."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy_local": {
+        "name": "Energy (local)"
+      }
+    },
+    "binary_sensor": {
+      "over_current": {
+        "name": "Over-current alarm"
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "The NOUS device is not connected ({reason}). The command was not sent."
+    },
+    "command_failed": {
+      "message": "The NOUS device did not accept the command ({reason})."
+    }
+  },
+  "selector": {
+    "device_type": {
+      "options": {
+        "socket_a1": "NOUS A1 smart socket",
+        "bulb_p4": "NOUS P4 smart bulb"
+      }
+    }
+  }
+}

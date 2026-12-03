@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv-ha/
+.env
+.env.*
+.secrets/
+dev/ha-config/
+# Tuya wizard output: never commit
+devices.json
+tuya-raw.json
+tinytuya.json
+snapshot.json

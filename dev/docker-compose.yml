@@ -1,0 +1,19 @@
+# Live test Home Assistant for the NOUS (local) integration. Not for production.
+#   docker compose -f dev/docker-compose.yml up -d     → http://localhost:8123
+#   docker compose -f dev/docker-compose.yml logs -f homeassistant
+#   docker compose -f dev/docker-compose.yml down
+# The A1 socket accepts ONE local client (E1, E19), the P4 bulb three (E27): close the Tuya app, stop other local clients, and keep
+# the integration disabled on any other Home Assistant instance while this runs.
+name: nous-dev
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.11.3
+    container_name: nous-ha-dev
+    ports:
+      - "127.0.0.1:8123:8123"   # bridge networking: outbound TCP to the socket works, LAN broadcasts don't (no discovery)
+    volumes:
+      - ./ha-config:/config
+      - ../custom_components/nous:/config/custom_components/nous:ro
+    environment:
+      - TZ=UTC
+    restart: "no"
