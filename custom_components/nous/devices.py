@@ -1,7 +1,7 @@
 """Device profiles: what each supported NOUS device type is and needs. Pure, no Home Assistant imports.
 
-Device facts: docs/dp-mapping.md (A1 socket), docs/p4-dp-mapping.md (P4 bulb).
-Edge-case IDs refer to docs/ha-integration-plan.md §8 (E27–E34: the bulb).
+Device facts: docs/devices/a1-socket.md (A1 socket), docs/devices/p4-bulb.md (P4 bulb).
+Edge-case IDs refer to docs/edge-cases.md (E27–E37: the bulb).
 """
 
 from __future__ import annotations

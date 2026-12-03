@@ -1,4 +1,4 @@
-"""Constants for the NOUS (local) integration. Device facts: docs/dp-mapping.md (A1), docs/p4-dp-mapping.md (P4)."""
+"""Constants for the NOUS (local) integration. Device facts: docs/devices/a1-socket.md (A1), docs/devices/p4-bulb.md (P4)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ DP_POWER: Final = "5"  # cur_power, W scale 1
 DP_VOLTAGE: Final = "6"  # cur_voltage, V scale 1
 DP_OVER_CURRENT: Final = "7"  # over_current_alarm, bool
 
-# P4 bulb data points (docs/p4-dp-mapping.md; numbering confirmed against the cloud, meaning by the app sequence).
+# P4 bulb data points (docs/devices/p4-bulb.md; numbering confirmed against the cloud, meaning by the app sequence).
 DP_LIGHT_ON: Final = "20"  # switch_led, bool
 DP_LIGHT_MODE: Final = "21"  # work_mode: white / colour / scene / music
 DP_BRIGHTNESS: Final = "22"  # bright_value_v2, 10-1000, white mode only (E31)

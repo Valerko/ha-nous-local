@@ -1,7 +1,7 @@
 """Push coordinator: owns the connection thread, holds the merged state and availability, and
 (for the A1 socket) the scaled metering and energy.
 
-Edge-case IDs (E1, E5, ...) refer to docs/ha-integration-plan.md §8.
+Edge-case IDs (E1, E5, ...) refer to docs/edge-cases.md.
 """
 
 from __future__ import annotations

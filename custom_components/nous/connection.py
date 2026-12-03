@@ -4,7 +4,7 @@ The A1 socket accepts one local client at a time (E1), the P4 bulb three (E27); 
 everything that talks to the device goes through this single thread and its single socket. Results leave the thread only through the callbacks,
 which the coordinator wraps with loop.call_soon_threadsafe.
 
-Edge-case IDs (E1, E4, ...) refer to docs/ha-integration-plan.md §8.
+Edge-case IDs (E1, E4, ...) refer to docs/edge-cases.md.
 """
 
 from __future__ import annotations

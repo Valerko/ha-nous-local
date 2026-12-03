@@ -1,6 +1,6 @@
 """Pure helpers for the NOUS local protocol (Tuya 3.3). No Home Assistant imports, no device state.
 
-Edge-case IDs (E1, E2, ...) refer to docs/ha-integration-plan.md §8.
+Edge-case IDs (E1, E2, ...) refer to docs/edge-cases.md.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from .const import (
     SCALE_VOLTAGE,
 )
 
-# TinyTuya error codes seen with this device (findings.md).
+# TinyTuya error codes seen with this device (docs/edge-cases.md, E1–E4).
 ERR_UNABLE_TO_CONNECT = "901"
 ERR_TIMEOUT = "902"
 ERR_UNEXPECTED_PAYLOAD = "904"

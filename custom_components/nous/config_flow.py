@@ -6,7 +6,7 @@ Access ID / Secret are used for that one call and are never stored.
 Each entry stores its device type (`devices.py`); validation checks that the device reports the
 type's required DPs (E30).
 
-Edge-case IDs refer to docs/ha-integration-plan.md §8.
+Edge-case IDs refer to docs/edge-cases.md.
 """
 
 from __future__ import annotations

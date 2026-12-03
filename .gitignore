@@ -1,6 +1,6 @@
 __pycache__/
 .pytest_cache/
-.venv-ha/
+.venv-ha
 .env
 .env.*
 .secrets/
@@ -10,3 +10,7 @@ devices.json
 tuya-raw.json
 tinytuya.json
 snapshot.json
+
+# Local planning notes (superpowers)
+docs/superpowers/
+.superpowers/

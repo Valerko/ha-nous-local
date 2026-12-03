@@ -12,7 +12,7 @@ from custom_components.nous.devices import (
     profile_for_type,
 )
 
-# The DPs each device reported in its first local status (docs/dp-mapping.md, docs/p4-dp-mapping.md).
+# The DPs each device reported in its first local status (docs/devices/a1-socket.md, docs/devices/p4-bulb.md).
 A1_STATUS = {"1", "2", "4", "5", "6", "7"}
 P4_STATUS = {"20", "21", "22", "23", "24", "25", "26"}
 

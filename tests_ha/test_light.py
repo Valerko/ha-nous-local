@@ -29,7 +29,7 @@ from custom_components.nous.protocol import (
 from .fakes import FakeClient
 from .test_coordinator import ENTRY_DATA
 
-# The bulb's real first status (docs/p4-dp-mapping.md), turned on.
+# The bulb's real first status (docs/devices/p4-bulb.md), turned on.
 BULB = {"20": True, "21": "colour", "22": 550, "23": 0, "24": "016403e803e8", "25": "000e0d0000000000000000c80000", "26": 0}
 WHITE = {**BULB, "21": "white"}
 BULB_ID = "fake-bulb-id"
