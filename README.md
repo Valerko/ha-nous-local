@@ -18,14 +18,14 @@ Limits:
 
 ## Installation
 
-See **[docs/install.md](docs/install.md)**: prerequisites, getting the Local Key, installing with HACS (once this repository is public) or by hand,
+See **[docs/install.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/install.md)**: prerequisites, getting the Local Key, installing with HACS (once this repository is public) or by hand,
 adding devices, and troubleshooting by error.
 
 ## Documentation
 
-- [docs/install.md](docs/install.md): installation and troubleshooting
-- [docs/devices/a1-socket.md](docs/devices/a1-socket.md), [docs/devices/p4-bulb.md](docs/devices/p4-bulb.md): the devices' data points, with evidence
-- [docs/edge-cases.md](docs/edge-cases.md): every observed device quirk (E1–E37), how it is handled and where it is tested
+- [docs/install.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/install.md): installation and troubleshooting
+- [docs/devices/a1-socket.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/devices/a1-socket.md), [docs/devices/p4-bulb.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/devices/p4-bulb.md): the devices' data points, with evidence
+- [docs/edge-cases.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/edge-cases.md): every observed device quirk (E1–E37), how it is handled and where it is tested
 
 ## Development
 

@@ -45,7 +45,7 @@ docker compose -f dev/docker-compose.yml up -d                                  
 
 Tests: the HA pytest plugin blocks sockets and fails on leftover threads, so use `@pytest.mark.usefixtures("socket_enabled")` and join any threads.
 `tests_ha/fakes.py` has a scripted `FakeClient` that records every write call, so tests can assert there were none. `tests_ha/test_repo_hygiene.py` checks
-that every doc and E-ID the code cites exists, and that no private LAN address is committed.
+that every doc and E-ID the code cites exists (no bare or `§` citations to missing docs), that README links are absolute (HACS renders the README inside HA), and that no private LAN address is in any file git would publish.
 
 CI (`.github/workflows/validate.yml`): hassfest, the HACS action (public repos only) and the tests. Bump the manifest `version` on user-visible changes.
 
