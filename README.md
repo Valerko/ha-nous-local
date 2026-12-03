@@ -16,15 +16,16 @@ Limits:
 - The A1 serves **one** local client at a time: while Home Assistant is connected, the Tuya app's LAN control can't connect, and the other way round.
 - The P4 serves up to **three**. Its scenes, music mode, countdown and power-on behaviour aren't exposed.
 
-## Installation (manual)
+## Installation
 
-1. Copy `custom_components/nous` to `/config/custom_components/nous` on your Home Assistant.
-2. Restart Home Assistant.
-3. **Settings → Devices & services → Add integration → NOUS (local)**, then pick one of:
-   - **Tuya cloud lookup:** enter your Tuya IoT project credentials once to fetch the device ID and Local Key. The credentials aren't stored.
-   - **Manual:** enter the IP, device ID, Local Key and the device type yourself.
+See **[docs/install.md](docs/install.md)**: prerequisites, getting the Local Key, installing with HACS (once this repository is public) or by hand,
+adding devices, and troubleshooting by error.
 
-Give the device a fixed IP (DHCP reservation). Re-pairing a device in the Tuya app changes its Local Key; Home Assistant then asks you to re-authenticate. **Reconfigure** changes the IP or protocol version.
+## Documentation
+
+- [docs/install.md](docs/install.md): installation and troubleshooting
+- [docs/devices/a1-socket.md](docs/devices/a1-socket.md), [docs/devices/p4-bulb.md](docs/devices/p4-bulb.md): the devices' data points, with evidence
+- [docs/edge-cases.md](docs/edge-cases.md): every observed device quirk (E1–E37), how it is handled and where it is tested
 
 ## Development
 
