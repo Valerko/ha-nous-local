@@ -26,7 +26,7 @@ Re-pairing a device in the Tuya app changes its Local Key (E2). Home Assistant t
 
 ## 3. Install the files
 
-### With HACS (once this repository is public)
+### With HACS
 
 1. **HACS → ⋮ → Custom repositories**. Repository `https://github.com/Valerko/ha-nous-local`, type **Integration** → **Add**.
 2. Find **NOUS (local)** in HACS → **Download**.

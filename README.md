@@ -3,7 +3,9 @@
 A Home Assistant custom integration that controls NOUS (Tuya-based) devices **over the local network only**
 (TinyTuya, protocol 3.3, TCP 6668). The device ID and Local Key are needed once, at setup; after that, nothing goes through the cloud.
 
-> Status: 0.3.0, private pre-release. Installation via HACS needs this repository to be public.
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+
+> Status: 0.3.0, first public release. Install it with HACS as a custom repository, or by hand.
 
 ## Supported devices
 
@@ -18,7 +20,7 @@ Limits:
 
 ## Installation
 
-See **[docs/install.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/install.md)**: prerequisites, getting the Local Key, installing with HACS (once this repository is public) or by hand,
+See **[docs/install.md](https://github.com/Valerko/ha-nous-local/blob/main/docs/install.md)**: prerequisites, getting the Local Key, installing with HACS or by hand,
 adding devices, and troubleshooting by error.
 
 ## Documentation
